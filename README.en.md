@@ -13,6 +13,8 @@ Management system for **Núcleo Assistencial Veleiro da Esperança (NAVE)**, a n
 
 > **Portfolio repository, published with the organization's permission.** The code is the same as the production system, but all data is fictional: no real client, staff member, donor or third party appears here.
 
+**[Open the live demo](https://sistema-nave-demo.vercel.app/login)** (UI in Portuguese): pick a role on the login screen and sign in. The API runs on free hosting and sleeps when idle, so the first visit can take 1 to 2 minutes. Data is reloaded on every restart.
+
 <p align="center">
   <a href="docs/demo/nave-demo.mp4">
     <img src="docs/demo/nave-demo.gif" alt="NAVE System demo: opening title, manager dashboard with the day's indicators and two-step intake" width="900">
@@ -63,7 +65,7 @@ docker compose up --build
 | API | <http://localhost:3001> |
 | API docs (Swagger) | <http://localhost:3001/docs> |
 
-Every demo user has the password **NaveDemo@2026**. It is public and exists only for the local demo.
+Every demo user has the password **NaveDemo@2026**. It is public and exists only for the demo.
 
 | Role | E-mail |
 | --- | --- |

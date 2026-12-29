@@ -13,6 +13,8 @@ Sistema de gestão do **Núcleo Assistencial Veleiro da Esperança (NAVE)**, uma
 
 > **Repositório de portfólio publicado com autorização da ONG.** O código é o mesmo do sistema em uso, mas todos os dados são fictícios: nenhuma pessoa atendida, profissional, doador ou terceiro real aparece aqui.
 
+**[Abrir a demo online](https://sistema-nave-demo.vercel.app/login)**: escolha um perfil na tela de login e entre. A API usa hospedagem gratuita e hiberna sem uso, então o primeiro acesso pode levar 1 ou 2 minutos. Os dados são recarregados a cada reinício.
+
 <p align="center">
   <a href="docs/demo/nave-demo.mp4">
     <img src="docs/demo/nave-demo.gif" alt="Demonstração do Sistema NAVE: abertura, painel da gestora com os indicadores do dia e triagem em duas etapas" width="900">
@@ -63,7 +65,7 @@ docker compose up --build
 | API | <http://localhost:3001> |
 | Documentação da API (Swagger) | <http://localhost:3001/docs> |
 
-Todos os usuários de demonstração usam a senha **NaveDemo@2026**. Ela é pública e existe só para a demo local.
+Todos os usuários de demonstração usam a senha **NaveDemo@2026**. Ela é pública e existe só para a demonstração.
 
 | Perfil | E-mail |
 | --- | --- |
