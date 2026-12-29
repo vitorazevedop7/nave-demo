@@ -19,7 +19,8 @@ import type { JwtUser } from './jwt-user.interface';
 import { Public } from './public.decorator';
 
 /** Tentativas de login permitidas por IP a cada janela de 1 minuto. */
-export const LOGIN_LIMITE_POR_MINUTO = 5;
+export const LOGIN_LIMITE_POR_MINUTO =
+  Number(process.env.LOGIN_LIMITE_POR_MINUTO) || 5;
 
 @ApiTags('auth')
 @Controller('auth')

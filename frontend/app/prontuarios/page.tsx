@@ -37,6 +37,7 @@ export default function Prontuarios() {
   const [agendamentos, setAgendamentos] = useState<Agendamento[]>([]);
   const [loading, setLoading] = useState(true);
   const [usuarioLogado, setUsuarioLogado] = useState<UsuarioLogado | null>(null);
+  const atendePessoas = usuarioLogado?.perfis?.includes("PROFISSIONAL") ?? true;
   const [aba, setAba] = useState<"meus" | "outros">("meus");
   const [outrosProntuarios, setOutrosProntuarios] = useState<OutroProntuarioResumo[]>([]);
   const [loadingOutrosProntuarios, setLoadingOutrosProntuarios] = useState(true);
@@ -87,7 +88,9 @@ export default function Prontuarios() {
     const usuario = getUsuario();
     if (usuario) {
       setUsuarioLogado(usuario);
-      carregarAgendamentos();
+      // Só profissionais têm atendimentos próprios; a gestora vê os da equipe.
+      if (usuario.perfis?.includes("PROFISSIONAL") ?? true) carregarAgendamentos();
+      else setAba("outros");
       carregarOutrosProntuarios();
       carregarUsuariosCompartilhaveis();
     }
@@ -496,10 +499,10 @@ export default function Prontuarios() {
 
         <div style={{ marginBottom: "28px" }}>
           <h1 style={{ fontSize: "1.4rem", fontWeight: 700, color: "#2B1F14", margin: 0 }}>
-            Meus Prontuários
+            {atendePessoas ? "Meus Prontuários" : "Prontuários"}
           </h1>
           <p style={{ fontSize: "13px", color: "#6B5E54", marginTop: "4px" }}>
-            Visualize seus agendamentos e crie prontuários
+            {atendePessoas ? "Visualize seus agendamentos e crie prontuários" : "Consulte os prontuários compartilhados com a gestão"}
           </p>
         </div>
 
@@ -507,7 +510,7 @@ export default function Prontuarios() {
           {([
             ["meus", "Meus atendimentos"],
             ["outros", "Outros prontuários"],
-          ] as const).map(([valor, rotulo]) => (
+          ] as const).filter(([valor]) => valor === "outros" || atendePessoas).map(([valor, rotulo]) => (
             <button
               key={valor}
               type="button"

@@ -13,7 +13,11 @@ RUN npm run build
 
 FROM postgres:17-bookworm AS runtime
 WORKDIR /app
+# Atrás do proxy da hospedagem, todos os visitantes contam como um só IP; por
+# isso o limite de login é maior que o padrão.
 ENV NODE_ENV=production \
+    TZ=America/Sao_Paulo \
+    LOGIN_LIMITE_POR_MINUTO=60 \
     PGDATA=/var/lib/nave-demo/pgdata \
     DATABASE_URL=postgresql://postgres@127.0.0.1:5432/nave_demo
 RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/* \
