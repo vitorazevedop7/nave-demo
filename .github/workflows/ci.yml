@@ -97,3 +97,25 @@ jobs:
       - name: Derrubar a stack
         if: always()
         run: docker compose down -v
+
+  demo:
+    name: Demo pública (API + banco em 512 MB)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -f backend/Dockerfile.demo -t nave-demo-api backend
+      - name: Subir com os limites do plano grátis
+        run: |
+          docker run -d --name demo --memory 512m --memory-swap 512m --cpus 0.5 -e PORT=10000 -p 10000:10000 nave-demo-api
+          inicio=$(date +%s)
+          timeout 180 sh -c 'until curl -fsS http://localhost:10000/health; do sleep 2; done'
+          echo; echo "Pronta em $(($(date +%s) - inicio)) s"
+          docker stats --no-stream demo
+      - name: Login com a conta fictícia
+        run: |
+          curl -fsS -X POST http://localhost:10000/auth/login \
+            -H 'Content-Type: application/json' \
+            -d '{"email":"gestora.demo@example.com","senha":"NaveDemo@2026"}' | grep -q access_token
+      - name: Logs em caso de falha
+        if: failure()
+        run: docker logs demo

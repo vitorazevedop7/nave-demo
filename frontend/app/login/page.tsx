@@ -5,6 +5,7 @@ import { useState, FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
+import DemoNotice from "@/components/DemoNotice";
 import { API_URL, extrairMensagemErro } from "@/lib/api";
 
 const LoginLogo3D = dynamic(() => import("@/components/LoginLogo3D"), {
@@ -131,6 +132,15 @@ export default function LoginPage() {
               Acesse o sistema com suas credenciais
             </p>
           </div>
+
+          {process.env.NEXT_PUBLIC_DEMO === "true" && (
+            <DemoNotice
+              onEscolher={(novoEmail, novaSenha) => {
+                setEmail(novoEmail);
+                setPassword(novaSenha);
+              }}
+            />
+          )}
 
           <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
             {/* Campo e-mail */}
